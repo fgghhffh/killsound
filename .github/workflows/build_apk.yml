@@ -1,0 +1,83 @@
+name: Build APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Restore project layout
+        run: |
+          python3 - <<'PYEOF'
+          import os, re, shutil
+
+          def pkg_of(path):
+            try:
+              t = open(path, encoding='utf-8', errors='ignore').read()
+              m = re.search(r'^\s*package\s+([\w.]+)\s*;', t, re.M)
+              return m.group(1).replace('.', '/') if m else 'com/killsound/app'
+            except Exception:
+              return 'com/killsound/app'
+
+          moved = []
+          for f in sorted(os.listdir('.')):
+            if f.startswith('.') or f in ('gradle', 'gradlew', 'gradlew.bat', 'build_apk.sh'):
+              continue
+            if not os.path.isfile(f):
+              continue
+            low = f.lower()
+            if low.endswith('.java'):
+              p = pkg_of(f)
+              dest = f'app/src/main/java/{p}/{f}'
+            elif low.endswith('.xml'):
+              if 'manifest' in low:
+                dest = 'app/src/main/AndroidManifest.xml'
+              elif low.startswith('activity_') or low.startswith('fragment_'):
+                dest = f'app/src/main/res/layout/{f}'
+              elif low.startswith('ic_'):
+                dest = f'app/src/main/res/drawable/{f}'
+              else:
+                dest = f'app/src/main/res/values/{f}'
+            elif low == 'build.gradle':
+              dest = 'gradle' if False else None
+              dest = 'build.gradle' if f == 'build.gradle' else 'app/build.gradle'
+            elif low == 'settings.gradle' or low == 'gradle.properties':
+              dest = f
+            else:
+              dest = f'app/src/main/{f}'
+            if dest and dest != f:
+              os.makedirs(os.path.dirname(dest), exist_ok=True)
+              shutil.move(f, dest)
+              moved.append(f'{f} -> {dest}')
+          print('\n'.join(moved) or 'nothing moved')
+          print('--- tree ---')
+          for r, d, fs in os.walk('.'):
+            if '.git' in r:
+              continue
+            print(r, fs[:8])
+          PYEOF
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Build debug APK
+        run: |
+          chmod +x gradlew || true
+          ./gradlew :app:assembleDebug --stacktrace
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: KillSound-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
