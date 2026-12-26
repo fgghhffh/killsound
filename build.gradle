@@ -1,0 +1,40 @@
+apply plugin: 'com.android.application'
+
+def signingProps = new Properties()
+def spFile = rootProject.file('gradle.properties')
+if (spFile.exists()) { spFile.withInputStream { signingProps.load(it) } }
+
+android {
+    namespace 'com.killsound.app'
+    compileSdk 33
+    defaultConfig {
+        applicationId "com.killsound.app"
+        minSdk 21
+        targetSdk 33
+        versionCode 1
+        versionName "1.0"
+    }
+    signingConfigs {
+        release {
+            if (signingProps.getProperty('storeFile')?.trim()) {
+                storeFile file(signingProps['storeFile'].trim())
+                storePassword signingProps['storePassword'].trim()
+                keyAlias signingProps['keyAlias'].trim()
+                keyPassword signingProps['keyPassword'].trim()
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_11; targetCompatibility JavaVersion.VERSION_11 }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.9.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+}

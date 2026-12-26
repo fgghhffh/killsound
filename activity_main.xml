@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:padding="24dp" android:gravity="center_horizontal">
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="🎧 击杀音效反馈" android:textSize="24sp" android:textStyle="bold"
+        android:layout_marginTop="16dp"/>
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="使命召唤手游 · 识别到击杀即播放你的音效"
+        android:textSize="13sp" android:layout_marginTop="4dp" android:layout_marginBottom="20dp"/>
+
+    <TextView android:id="@+id/tvStatus" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="○ 未开启" android:textSize="16sp"
+        android:gravity="center" android:padding="16dp"
+        android:background="@drawable/card_bg"/>
+
+    <Button android:id="@+id/btnA11y" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="① 开启击杀监听（无障碍）"
+        android:layout_marginTop="16dp"/>
+
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="② 导入你自己的击杀音效（mp3 / wav / ogg / m4a）"
+        android:layout_marginTop="20dp" android:textStyle="bold"/>
+    <Button android:id="@+id/btnPick" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="选择音频文件"/>
+    <TextView android:id="@+id/tvSound" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="（未导入）" android:ellipsize="middle"
+        android:singleLine="true" android:layout_marginTop="8dp" android:textSize="13sp"/>
+
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="音量倍数" android:layout_marginTop="20dp"/>
+    <SeekBar android:id="@+id/seekGain" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:max="300" android:progress="100"/>
+
+    <CheckBox android:id="@+id/cbEnabled" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="启用击杀音效" android:checked="true"/>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal">
+        <Button android:id="@+id/btnTest" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:text="试听"/>
+        <Button android:id="@+id/btnStop" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:text="停止"/>
+    </LinearLayout>
+
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="24dp" android:textSize="12sp" android:lineSpacingExtra="4dp"
+        android:text="使用说明\n1. 安装后打开本 App，点「开启击杀监听」，在系统无障碍页打开「击杀音效反馈」的开关。\n2. 选一个音频文件作为击杀音效。\n3. 进入使命召唤手游，屏幕出现“消灭/连杀”等提示时会播放音效。\n\n提示：\n· 音量倍数最高 3 倍，游戏激烈时可拉高。\n· 识别依赖读屏文字，游戏必须显示击杀提示；若关闭了游戏内提示将无效。\n· 部分手机会限制后台无障碍服务，请在系统里允许本 App 后台运行、关闭省电限制。\n· 本工具仅读取屏幕提示文字，不修改游戏、不注入内存，仅供娱乐。"/>
+
+</LinearLayout>
+</ScrollView>
